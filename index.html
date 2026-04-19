@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ED Vascular Access Reference v2</title>
+<style>
+  :root {
+    --bg:#0a0e1a; --surface:#111827; --surface2:#1a2235; --surface3:#1e2d45;
+    --border:#1e3a5f; --accent:#00b4d8; --accent2:#0077b6; --accent3:#48cae4;
+    --warn:#f59e0b; --danger:#ef4444; --success:#22c55e; --purple:#a855f7;
+    --pink:#ec4899; --orange:#f97316;
+    --text:#e2e8f0; --muted:#94a3b8; --dim:#64748b;
+    --font:'Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:13.5px;line-height:1.65;min-height:100vh;}
+
+  /* HEADER */
+  .header{background:linear-gradient(135deg,#07111f 0%,#0d1b2e 60%,#050f1a 100%);border-bottom:2px solid var(--border);padding:14px 18px;position:sticky;top:0;z-index:100;}
+  .header-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .header-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .header-title{font-size:17px;font-weight:700;color:#fff;letter-spacing:-.3px;}
+  .header-sub{font-size:10.5px;color:var(--muted);margin-top:1px;}
+
+  /* TABS */
+  .tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{padding:5px 13px;border-radius:6px;border:1px solid transparent;font-size:11.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s;background:var(--surface2);color:var(--muted);}
+  .tab:hover{color:var(--text);background:var(--surface3);}
+  .tab.active{background:var(--accent2);color:#fff;border-color:var(--accent);}
+
+  /* LAYOUT */
+  .content{max-width:920px;margin:0 auto;padding:14px 16px;}
+  .panel{display:none;}.panel.active{display:block;}
+
+  /* SECTION TITLE */
+  .section-title{font-size:11px;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:1.2px;margin:18px 0 8px;border-bottom:1px solid var(--border);padding-bottom:5px;}
+  .section-title:first-child{margin-top:0;}
+
+  /* CARDS */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;}
+  .card-header{padding:11px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none;transition:background .15s;}
+  .card-header:hover{background:var(--surface2);}
+  .card-header.open{background:var(--surface2);border-bottom:1px solid var(--border);}
+  .card-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+  .card-name{flex:1;font-weight:600;font-size:13.5px;}
+  .card-tags{display:flex;gap:4px;flex-wrap:wrap;}
+  .tag{font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:600;}
+  .tag-pop{background:#164e63;color:#67e8f9;}
+  .tag-diff{background:#1e1b4b;color:#a5b4fc;}
+  .tag-speed{background:#14532d;color:#86efac;}
+  .tag-warn{background:#451a03;color:#fcd34d;}
+  .tag-danger{background:#450a0a;color:#fca5a5;}
+  .tag-rare{background:#3b0764;color:#e9d5ff;}
+  .chevron{color:var(--muted);font-size:10px;transition:transform .2s;flex-shrink:0;}
+  .chevron.open{transform:rotate(180deg);}
+  .card-body{display:none;padding:13px 14px;}
+  .card-body.open{display:block;}
+
+  /* YOUTUBE LINK */
+  .yt-link{display:inline-flex;align-items:center;gap:6px;background:#1a0000;border:1px solid #7f1d1d;color:#fca5a5;border-radius:6px;padding:5px 11px;font-size:11px;font-weight:600;text-decoration:none;margin-bottom:10px;transition:all .15s;}
+  .yt-link:hover{background:#2d0000;border-color:var(--danger);color:#fff;}
+  .yt-link svg{flex-shrink:0;}
+
+  /* GRID */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;}
+  @media(max-width:580px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+  /* BOXES */
+  .box{padding:9px 11px;border-radius:8px;border-left:3px solid;margin-bottom:7px;}
+  .box-blue{background:#0c1f3d;border-color:var(--accent);}
+  .box-yellow{background:#2d1f00;border-color:var(--warn);}
+  .box-red{background:#1f0a0a;border-color:var(--danger);}
+  .box-green{background:#0a1f0f;border-color:var(--success);}
+  .box-purple{background:#1a0a2e;border-color:var(--purple);}
+  .box-orange{background:#1f0f00;border-color:var(--orange);}
+  .box-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+  .box-blue .box-title{color:var(--accent3);}
+  .box-yellow .box-title{color:var(--warn);}
+  .box-red .box-title{color:var(--danger);}
+  .box-green .box-title{color:var(--success);}
+  .box-purple .box-title{color:var(--purple);}
+  .box-orange .box-title{color:var(--orange);}
+
+  /* LISTS */
+  ul.clean{padding-left:15px;}
+  ul.clean li{margin-bottom:3px;}
+  ul.clean li::marker{color:var(--accent);}
+
+  /* PROS/CONS */
+  .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0;}
+  @media(max-width:460px){.pros-cons{grid-template-columns:1fr;}}
+  .pros{background:#071a0f;border:1px solid #166534;border-radius:8px;padding:9px;}
+  .cons{background:#1a0707;border:1px solid #7f1d1d;border-radius:8px;padding:9px;}
+  .pros-title{color:var(--success);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+  .cons-title{color:var(--danger);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+
+  /* STEPS */
+  .steps{}
+  .step{display:flex;gap:9px;margin-bottom:7px;align-items:flex-start;}
+  .step-num{background:var(--accent2);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;}
+  .step-text{flex:1;font-size:12.5px;}
+  .step-text strong{color:var(--accent3);}
+
+  /* TABLE */
+  .tbl{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0;}
+  .tbl th{background:var(--surface2);color:var(--accent3);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;padding:6px 9px;text-align:left;border-bottom:1px solid var(--border);}
+  .tbl td{padding:6px 9px;border-bottom:1px solid #111f33;vertical-align:top;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl tr:hover td{background:#0f1e33;}
+
+  /* BADGE */
+  .badge{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;}
+  .badge-r{background:#7f1d1d;color:#fca5a5;}
+  .badge-y{background:#451a03;color:#fcd34d;}
+  .badge-g{background:#14532d;color:#86efac;}
+  .badge-b{background:#164e63;color:#67e8f9;}
+  .badge-p{background:#3b0764;color:#e9d5ff;}
+
+  /* POPULATION */
+  .pop-strip{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+  .pop-badge{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;}
+  .pop-neo{background:#2d1657;color:#c4b5fd;}
+  .pop-ped{background:#164e63;color:#67e8f9;}
+  .pop-adult{background:#14532d;color:#86efac;}
+  .pop-all{background:#3b2a00;color:#fcd34d;}
+
+  /* PEARLS / PITS */
+  .pearl{background:var(--surface2);border:1px solid #1e4a6b;border-radius:8px;padding:9px 12px;margin-bottom:5px;display:flex;gap:8px;}
+  .pearl-icon{font-size:15px;flex-shrink:0;line-height:1.6;}
+  .pearl-text{font-size:12.5px;}
+  .pit{background:#180e00;border:1px solid #6b3d00;border-radius:8px;padding:9px 12px;margin-bottom:5px;display:flex;gap:8px;}
+
+  /* MINI STAT ROW */
+  .stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .stat{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:6px 11px;text-align:center;flex:1;min-width:80px;}
+  .stat-val{font-size:15px;font-weight:700;color:var(--accent3);}
+  .stat-label{font-size:10px;color:var(--muted);margin-top:1px;}
+
+  /* INLINE CALLOUT */
+  .callout{display:inline-flex;align-items:center;gap:5px;background:#0c1f3d;border:1px solid var(--accent2);border-radius:5px;padding:3px 9px;font-size:11px;font-weight:600;color:var(--accent3);margin:3px 0;}
+
+  p{margin-bottom:7px;font-size:13px;}
+  strong{color:var(--accent3);}
+  em{color:var(--muted);font-style:italic;}
+  .mt{margin-top:9px;}
+  hr.div{border:none;border-top:1px solid var(--border);margin:10px 0;}
+  .text-sm{font-size:11.5px;color:var(--muted);}
+  .text-warn{color:var(--warn);}
+  .text-danger{color:var(--danger);}
+  .text-success{color:var(--success);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="header-icon">🩸</div>
+    <div>
+      <div class="header-title">ED Vascular Access — Clinical Reference</div>
+      <div class="header-sub">Peripheral · IO · Central · Arterial · Surgical · Special Populations &nbsp;|&nbsp; Emergency Medicine</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="showPanel('overview',this)">Overview</div>
+    <div class="tab" onclick="showPanel('peripheral',this)">Peripheral IV</div>
+    <div class="tab" onclick="showPanel('io',this)">Intraosseous</div>
+    <div class="tab" onclick="showPanel('central',this)">Central Venous</div>
+    <div class="tab" onclick="showPanel('arterial',this)">Arterial</div>
+    <div class="tab" onclick="showPanel('special',this)">Special Access</div>
+    <div class="tab" onclick="showPanel('decision',this)">Decision Guide</div>
+    <div class="tab" onclick="showPanel('pearls',this)">Pitfalls & Pearls</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════ OVERVIEW ═══════════════════ -->
+<div class="panel active" id="panel-overview">
+  <div class="section-title">Master Quick Reference</div>
+  <table class="tbl">
+    <thead>
+      <tr><th>Access</th><th>Population</th><th>Speed</th><th>Difficulty</th><th>Max Flow Rate</th><th>Best Indication</th><th>Key Risk</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>PIV 14G</strong></td><td><span class="badge badge-g">Adult</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-g">Easy</span></td><td>~330 mL/min</td><td>Trauma, massive hemorrhage</td><td>Infiltration, short catheter</td></tr>
+      <tr><td><strong>PIV 18G</strong></td><td><span class="badge badge-g">All</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-g">Easy</span></td><td>~100 mL/min</td><td>Routine meds/fluids</td><td>Positional, infiltration</td></tr>
+      <tr><td><strong>USGPIV</strong></td><td><span class="badge badge-g">All</span></td><td><span class="badge badge-b">★★☆</span></td><td><span class="badge badge-b">Moderate</span></td><td>Variable</td><td>Difficult access, DIVA</td><td>Short catheter in deep vein</td></tr>
+      <tr><td><strong>External Jugular</strong></td><td><span class="badge badge-b">Adult/older ped</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-b">Moderate</span></td><td>High</td><td>Difficult peripheral access</td><td>Positional kinking, valves</td></tr>
+      <tr><td><strong>Scalp Vein</strong></td><td><span class="badge badge-p">Neonate/infant</span></td><td><span class="badge badge-b">★★☆</span></td><td><span class="badge badge-b">Moderate</span></td><td>Low (24–26G)</td><td>Neonatal meds</td><td>Arterial misidentification</td></tr>
+      <tr><td><strong>IO (tibial)</strong></td><td><span class="badge badge-g">All ages</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-g">Easy</span></td><td>~200 mL/min (pressurized)</td><td>Crash, failed IV, cardiac arrest</td><td>Extravasation, compartment syndrome</td></tr>
+      <tr><td><strong>IO (humeral)</strong></td><td><span class="badge badge-g">Adult</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-b">Moderate</span></td><td>~200 mL/min</td><td>Adult cardiac arrest (fastest central delivery)</td><td>Technique-sensitive landmark</td></tr>
+      <tr><td><strong>UVC</strong></td><td><span class="badge badge-p">Neonate &lt;14d</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-b">Moderate</span></td><td>Central-level</td><td>Neonatal resus, drug delivery</td><td>Portal vein injury, malposition</td></tr>
+      <tr><td><strong>IJ CVC</strong></td><td><span class="badge badge-g">Adult/ped</span></td><td><span class="badge badge-b">★☆☆</span></td><td><span class="badge badge-r">Hard</span></td><td>High</td><td>Vasopressors, CVP, TPN</td><td>Carotid puncture, PTX</td></tr>
+      <tr><td><strong>Subclavian CVC</strong></td><td><span class="badge badge-g">Adult</span></td><td><span class="badge badge-b">★☆☆</span></td><td><span class="badge badge-r">Hard</span></td><td>High</td><td>Low CLABSI, long-term</td><td>PTX, non-compressible artery</td></tr>
+      <tr><td><strong>Femoral CVC</strong></td><td><span class="badge badge-g">All</span></td><td><span class="badge badge-b">★★☆</span></td><td><span class="badge badge-b">Moderate</span></td><td>High</td><td>CPR in progress, coagulopathy</td><td>CLABSI, DVT, groin infection</td></tr>
+      <tr><td><strong>Radial Art Line</strong></td><td><span class="badge badge-g">Adult/ped</span></td><td><span class="badge badge-b">★★☆</span></td><td><span class="badge badge-b">Moderate</span></td><td>Not for fluids</td><td>Continuous BP, ABG</td><td>Thrombosis, dampened waveform in shock</td></tr>
+      <tr><td><strong>Femoral Art Line</strong></td><td><span class="badge badge-g">Adult/ped</span></td><td><span class="badge badge-b">★★☆</span></td><td><span class="badge badge-b">Moderate</span></td><td>Not for fluids</td><td>Shock, ECMO, radial failed</td><td>Retroperitoneal hematoma</td></tr>
+      <tr><td><strong>Saphenous Cutdown</strong></td><td><span class="badge badge-g">All</span></td><td><span class="badge badge-r">★☆☆</span></td><td><span class="badge badge-r">Hard</span></td><td>Very high (direct)</td><td>Last resort, all access failed</td><td>Infection, nerve injury</td></tr>
+      <tr><td><strong>PICC (existing)</strong></td><td><span class="badge badge-g">All</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-g">Easy</span></td><td>Variable by lumen</td><td>Use if present, all central drugs</td><td>Not for power injection unless labeled</td></tr>
+      <tr><td><strong>Midline (existing)</strong></td><td><span class="badge badge-g">All</span></td><td><span class="badge badge-g">★★★</span></td><td><span class="badge badge-g">Easy</span></td><td>Moderate</td><td>Compatible meds/isotonic fluids only</td><td>NOT central — no vasopressors/TPN</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">Foundational Principles</div>
+  <div class="grid2">
+    <div class="box box-blue">
+      <div class="box-title">Access Hierarchy (Universal)</div>
+      <ul class="clean">
+        <li><strong>Step 1:</strong> Largest-bore peripheral IV possible, bilateral ACs in trauma</li>
+        <li><strong>Step 2:</strong> IO immediately if PIV fails ≥2 attempts OR patient crashing — do not wait</li>
+        <li><strong>Step 3:</strong> CVC when sustained vasopressors / CVP monitoring / TPN needed</li>
+        <li><strong>Step 4:</strong> Surgical cutdown as true last resort</li>
+        <li><strong>Parallel strategy:</strong> IO bridge while preparing CVC; never hold resus for access</li>
+      </ul>
+    </div>
+    <div class="box box-yellow">
+      <div class="box-title">Flow Physics (Poiseuille's Law)</div>
+      <ul class="clean">
+        <li>Flow ∝ r⁴ / length — <em>radius matters far more than length</em></li>
+        <li>14G short PIV > most CVC lumens for volume delivery</li>
+        <li>Pressure bag (300 mmHg) roughly doubles gravity flow</li>
+        <li>Warming fluids reduces viscosity → better flow</li>
+        <li>Level IV tubing (short, wide) maximizes flow</li>
+        <li>Rapid infusers (e.g. Level 1): 500–750 mL/min through 14G</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="box box-green">
+      <div class="box-title">Universal Aseptic Principles</div>
+      <ul class="clean">
+        <li>Hand hygiene + gloves for all access (sterile gown/drape for CVC)</li>
+        <li>Chlorhexidine gluconate 2% preferred over povidone-iodine for skin prep</li>
+        <li>Allow antiseptic to dry fully before needle insertion</li>
+        <li>CVC: maximal sterile barrier precautions (cap, mask, gown, large drape)</li>
+        <li>Label all lines with date/time of insertion</li>
+        <li>Daily reassessment: is this line still needed?</li>
+      </ul>
+    </div>
+    <div class="box box-red">
+      <div class="box-title">Universal Complications to Know</div>
+      <ul class="clean">
+        <li><strong>All access:</strong> Infection (local → bacteremia → sepsis)</li>
+        <li><strong>Venous access:</strong> Thrombophlebitis, infiltration, air embolism</li>
+        <li><strong>CVC:</strong> PTX, hemothorax, arterial puncture, malposition</li>
+        <li><strong>Arterial:</strong> Limb ischemia, hematoma, pseudoaneurysm</li>
+        <li><strong>IO:</strong> Extravasation, compartment syndrome, osteomyelitis</li>
+        <li><strong>Cutdown:</strong> Nerve injury, wound infection, vessel injury</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PERIPHERAL IV ═══════════════════ -->
+<div class="panel" id="panel-peripheral">
+
+  <!-- Standard PIV -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#0d2d50">💉</div>
+      <div class="card-name">Standard Peripheral IV (18–22G)</div>
+      <div class="card-tags"><span class="tag tag-pop">All Ages</span><span class="tag tag-speed">First-Line</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=peripheral+IV+insertion+technique+nursing+ED" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Peripheral IV Insertion Technique
+      </a>
+      <div class="pop-strip">
+        <span class="pop-badge pop-neo">Neonates (24–26G)</span>
+        <span class="pop-badge pop-ped">Pediatric (22–24G)</span>
+        <span class="pop-badge pop-adult">Adult (18–20G)</span>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-val">~330</div><div class="stat-label">mL/min 14G</div></div>
+        <div class="stat"><div class="stat-val">~100</div><div class="stat-label">mL/min 18G</div></div>
+        <div class="stat"><div class="stat-val">~60</div><div class="stat-label">mL/min 20G</div></div>
+        <div class="stat"><div class="stat-val">2×</div><div class="stat-label">flow with pressure bag</div></div>
+      </div>
+      <div class="box box-blue">
+        <div class="box-title">Site Selection Priority</div>
+        <ul class="clean">
+          <li><strong>Adults:</strong> Antecubital (AC) fossa → forearm cephalic/basilic → dorsum hand → foot/ankle (last choice — poor flow, high thrombophlebitis)</li>
+          <li><strong>Pediatric:</strong> AC fossa → dorsum hand/foot → saphenous at ankle → scalp</li>
+          <li><strong>Neonates:</strong> Dorsum hand → dorsum foot → antecubital → scalp</li>
+          <li><strong>Avoid:</strong> AV fistula arm, post-mastectomy limb, infected/burned skin, same side as pneumothorax chest tube, dialysis access arm</li>
+          <li><strong>Trauma arms:</strong> Bilateral AC fossa — preferred. Avoid lower extremity if abdominal injury (fluid may not reach circulation if IVC compressed)</li>
+        </ul>
+      </div>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>Fastest to establish, no special equipment</li><li>Delegatable to nurses</li><li>Compressible if extravasation</li><li>Can be placed without image guidance</li><li>No risk of pneumothorax or major bleeding</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Fails in dehydration, shock, obesity, IV drug users</li><li>Positional — flexion damps/occludes flow</li><li>Not for vesicants (hypertonic saline, KCl, amiodarone, calcium, vasopressors)</li><li>Dislodges with agitation</li><li>Limited long-term use (q72–96h change)</li></ul></div>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">Technique (Step-by-Step)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Tourniquet:</strong> 10–15 cm proximal. Let arm hang dependent 30–60 sec. Warm limb (warm pack 5 min) or pump fist repeatedly to engorge.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Identify vein:</strong> Visualize + palpate. Straight segment preferred. Avoid bifurcations and valves (felt as resistance beads).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Clean:</strong> Chlorhexidine or alcohol swab. Allow to fully dry — antiseptic activity requires drying time.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Anchor vein:</strong> Non-dominant thumb applies traction 2 cm distal to insertion point — stabilizes and prevents rolling.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Enter:</strong> Bevel up, 15–30° angle. Advance until flashback in hub. Drop angle 5°, advance 1–2 mm more into vessel lumen.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Thread catheter:</strong> Hold stylet still, advance plastic catheter off needle. Release tourniquet.</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-text"><strong>Confirm:</strong> Occlude vein proximal, remove stylet, attach tubing. Flush freely with 5–10 mL NS — no swelling, no resistance.</div></div>
+          <div class="step"><div class="step-num">8</div><div class="step-text"><strong>Secure:</strong> Transparent semipermeable dressing (TSM). Loop tubing. Label with gauge, date, time.</div></div>
+        </div>
+      </div>
+      <div class="box box-yellow">
+        <div class="box-title">Vasopressors via Peripheral IV — What's Safe?</div>
+        <ul class="clean">
+          <li><strong>Short-term (&lt;6–12 hrs) acceptable:</strong> Norepinephrine, dopamine — if AC fossa or antecubital site, 18G minimum</li>
+          <li>Inspect site every 5–10 min for extravasation, blanching, swelling</li>
+          <li><strong>Not acceptable peripherally:</strong> Concentrated KCl (&gt;40 mEq/L), hypertonic saline, calcium chloride, vesicant chemotherapy</li>
+          <li>Extravasation of norepinephrine → treat with phentolamine 5 mg in 10 mL NS injected subcutaneously around site</li>
+          <li>Establish central access and transition ASAP</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large Bore -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#2d0d0d">🔴</div>
+      <div class="card-name">Large Bore PIV — 14G / 16G (Trauma Resus)</div>
+      <div class="card-tags"><span class="tag tag-pop">Adult</span><span class="tag tag-speed">Resuscitation</span><span class="tag tag-warn">High Flow</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=large+bore+IV+access+trauma+resuscitation+14G+16G" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Large Bore IV Access in Trauma
+      </a>
+      <p>The gold standard for trauma resuscitation. Two 14–16G IVs at bilateral antecubital fossa outperforms any CVC for volume delivery. Short catheter length + large radius = maximum Poiseuille advantage.</p>
+      <div class="grid2">
+        <div class="box box-blue">
+          <div class="box-title">Comparative Flow Rates</div>
+          <ul class="clean">
+            <li>14G gravity: ~330 mL/min</li>
+            <li>14G + pressure bag: ~600+ mL/min</li>
+            <li>14G + rapid infuser: up to 750+ mL/min</li>
+            <li>16G gravity: ~200 mL/min</li>
+            <li>7Fr introducer CVC: ~200 mL/min (slower due to length)</li>
+            <li>Triple-lumen CVC (per lumen): ~60–80 mL/min</li>
+          </ul>
+        </div>
+        <div class="box box-yellow">
+          <div class="box-title">Trauma Access Protocol</div>
+          <ul class="clean">
+            <li>Bilateral ACs: 2× 14–16G simultaneously</li>
+            <li>Both arms: blood draw from one, start fluids on both</li>
+            <li>Use pressure bags (300 mmHg) immediately</li>
+            <li>Connect Level 1 / Belmont rapid infuser if available</li>
+            <li>Warm all crystalloids and blood products ≥37°C</li>
+            <li>Failed bilateral ACs → IO immediately (both tibias if needed)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">⚠ Critical Pitfall — Short Catheter</div>
+        <p>14G PIVs are short (1–1.25 inches / 32 mm). They can partially pull out or kink at the skin level during movement. In trauma: secure meticulously with multiple tape strips. Consider arterial line to prevent dislodgment. For prolonged high-flow resus, an introducer sheath (8.5 Fr) placed via Seldinger gives far better flow than a standard CVC.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- USGPIV -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#0d2d1a">🔊</div>
+      <div class="card-name">Ultrasound-Guided PIV (USGPIV)</div>
+      <div class="card-tags"><span class="tag tag-pop">Difficult Access</span><span class="tag tag-diff">Moderate</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=ultrasound+guided+peripheral+IV+placement+technique+USGPIV" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Ultrasound-Guided PIV Technique
+      </a>
+      <p>Indicated when ≥2 blind attempts fail, or anticipated difficulty (IV drug users, obesity, elderly, chronic illness). Targets deep upper arm veins — <strong>basilic, brachial, or cephalic</strong> — typically 1–3 cm below skin.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>High first-attempt success in DIVA patients</li><li>Avoids CVC in majority of cases</li><li>Real-time confirmation of placement</li><li>Identifies vein depth, caliber, compressibility</li><li>Can rule out artery (pulsatile, Doppler)</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Requires US machine + linear probe</li><li>Needle walks off plane in transverse view</li><li>Infiltration risk higher with deep veins</li><li>Standard short catheters (1.25") fail in deep veins</li><li>Adjacent brachial artery/nerve risk</li></ul></div>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">Technique</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Probe:</strong> High-frequency linear (7–15 MHz). Apply sterile cover + gel if CVC-level sterility needed.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Survey:</strong> Identify target vein. Compress to confirm (veins collapse; arteries resist + pulsate). Measure depth — &gt;2 cm means standard catheter will fail.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>View choice:</strong> <em>Transverse (short-axis)</em> — easier targeting but needle tip can "walk off." <em>Longitudinal (long-axis / in-plane)</em> — see full needle length, harder to maintain alignment.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Catheter selection:</strong> Use 4.5–6 cm (long) catheter for any vein &gt;1 cm deep. Standard 1.25" sits only 2–4 mm in lumen of a deep vein.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Insert:</strong> Aim needle under US guidance. Watch tip (bright hyperechoic dot) enter vein. Flashback confirms lumen entry. Lower angle, thread catheter.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Confirm placement:</strong> Inject NS under US — see turbulence inside vein. No swelling. Doppler flow preserved.</div></div>
+        </div>
+      </div>
+      <div class="box box-yellow">
+        <div class="box-title">DIVA Score — Predict Difficult Access</div>
+        <ul class="clean">
+          <li>Veins not visible: +2 | Veins not palpable: +2 | History of difficult access: +1.5</li>
+          <li>Score ≥5 → consider USGPIV as first attempt (don't waste time on blind sticks)</li>
+          <li>Other risk factors: IV drug use, sickle cell, chronic illness, obesity, multiple prior hospitalizations, chemotherapy, dialysis</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Jugular -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#2d1a0d">🩹</div>
+      <div class="card-name">External Jugular Vein (EJV)</div>
+      <div class="card-tags"><span class="tag tag-pop">Adult / Older Ped</span><span class="tag tag-diff">Moderate</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=external+jugular+vein+IV+access+emergency+technique" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: External Jugular IV Access
+      </a>
+      <p>Criminally underused. Runs obliquely across the SCM from the angle of mandible to the midclavicular point. Large caliber (3–5 mm), valveless proximally, superficial. Treat it as a large-bore peripheral — <em>not</em> a central line.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>No PTX, no arterial injury risk</li><li>Highly visible when properly positioned</li><li>Large caliber — excellent flow</li><li>Peripheral line — no CXR required</li><li>No sterile barrier needed (vs CVC)</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Positional — kinks severely with head rotation</li><li>Valves 2–3 cm from subclavian junction block wire advance</li><li>Cannot pass wire/catheter to central position reliably</li><li>Dislodges easily — poor neck fixation</li><li>Not for vesicants (tip stays peripheral)</li></ul></div>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">Procedure</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Position:</strong> Trendelenburg 15–20°. Head turned 30° away from target side (more = vein distorts and rolls).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Engorge:</strong> Occlude vein at clavicle with fingertip compression (cannot tourniquet neck). Ask patient to Valsalva or hum.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Prep:</strong> Alcohol/chlorhexidine. No tourniquet — use fingertip at clavicle throughout.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Insert:</strong> 18G over-the-needle catheter, bevel up, 15° angle, aimed toward ipsilateral shoulder. Firm traction on skin over vein. Advance with confident steady motion.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Thread catheter:</strong> Once flashback, drop angle, advance catheter. Release clavicular compression. Flush — should flow freely.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Secure:</strong> Tape bridge technique — multiple anchors. Instruct staff not to rotate patient's head sharply (will occlude).</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ INTRAOSSEOUS ═══════════════════ -->
+<div class="panel" id="panel-io">
+
+  <div class="card">
+    <div class="card-header open" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#1a0d2e">🦴</div>
+      <div class="card-name">Intraosseous Access (IO) — Complete Reference</div>
+      <div class="card-tags"><span class="tag tag-pop">All Ages</span><span class="tag tag-speed">Emergency/Crash</span><span class="tag tag-diff">Easy</span></div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="card-body open">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=intraosseous+IO+access+EZ-IO+insertion+technique+emergency" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: EZ-IO Intraosseous Insertion
+      </a>
+
+      <div class="box box-blue">
+        <div class="box-title">Indications</div>
+        <ul class="clean">
+          <li>Cardiac arrest (immediate — do not delay for IV in arrest)</li>
+          <li>Hemodynamic collapse: ≥2 failed PIV attempts OR &gt;90 sec attempted</li>
+          <li>PALS: 3 failed PIV attempts or &gt;90 sec → IO without delay</li>
+          <li>Burns with no accessible surface, severe obesity, IV drug user with no veins</li>
+          <li>Status epilepticus when IV fails, anaphylaxis shock</li>
+          <li>Any life-threatening emergency where rapid access needed</li>
+        </ul>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">Contraindications</div>
+        <ul class="clean">
+          <li><strong>Absolute:</strong> Fracture in target bone or ipsilateral extremity (fluid extravasates through fracture line → compartment syndrome)</li>
+          <li><strong>Absolute:</strong> Previous IO at same site within 24–48 hours (cortex defect → fluid extravasates)</li>
+          <li><strong>Absolute:</strong> Infected skin / cellulitis / burns overlying site</li>
+          <li><strong>Relative:</strong> Osteogenesis imperfecta, osteopetrosis</li>
+          <li><strong>Relative:</strong> Prosthetic joint in vicinity, severe osteoporosis</li>
+          <li><strong>Note:</strong> Bilateral femoral fractures → use bilateral humeral IO or sternal (FAST1)</li>
+        </ul>
+      </div>
+
+      <div class="section-title">IO Sites by Age — Comprehensive</div>
+      <table class="tbl">
+        <thead><tr><th>Site</th><th>Age Group</th><th>Landmark</th><th>Needle</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Proximal Tibia</strong></td><td>All (preferred all ages)</td><td>2 cm distal + 2 cm medial to tibial tuberosity — flat anteromedial surface</td><td>Blue (ped) / Yellow (adult ≥40 kg)</td><td>Easiest, most reliable landmark. First choice in all ages except neonate.</td></tr>
+          <tr><td><strong>Distal Tibia</strong></td><td>All</td><td>2 cm proximal to medial malleolus, flat medial surface</td><td>Blue or Yellow</td><td>Alternative when proximal tibia unavailable. Away from growth plate.</td></tr>
+          <tr><td><strong>Proximal Humerus</strong></td><td>Adult (preferred for CPR)</td><td>Greater tubercle — arm internally rotated (hand on belly), 1 cm above surgical neck</td><td>Yellow 45 mm (may need orange in obese)</td><td>Fastest central drug delivery. Marrow space larger in adults. More technique-sensitive.</td></tr>
+          <tr><td><strong>Distal Femur</strong></td><td>Neonate / small infant &lt;6 mo</td><td>2–3 cm proximal to superior patella border, midline anterior surface</td><td>Pink (EZ-IO, &lt;3 kg)</td><td>Preferred in premature/neonate when tibia too small or cortex too thin for reliable tibial placement.</td></tr>
+          <tr><td><strong>Sternum (FAST1)</strong></td><td>Adult (military/tactical)</td><td>Manubrium, midline</td><td>FAST1 device</td><td>Not standard ED use. Specialized device required. Excellent central delivery. Risk: mediastinal injury.</td></tr>
+          <tr><td><strong>Distal Radius</strong></td><td>Adult (backup)</td><td>Dorsal surface, 2 cm proximal to wrist joint</td><td>Blue or Yellow</td><td>Lower marrow blood flow. Backup only. Risk of wrist compartment syndrome.</td></tr>
+          <tr><td><strong>Iliac Crest</strong></td><td>Adult/older ped</td><td>Anterior superior iliac spine, inner table</td><td>Yellow</td><td>Rarely used, limited data. Used when all standard sites unavailable.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-title">Devices Comparison</div>
+      <div class="grid3">
+        <div class="box box-blue">
+          <div class="box-title">EZ-IO (Powered Drill)</div>
+          <ul class="clean">
+            <li><strong>Pink 15G:</strong> &lt;3 kg (neonates)</li>
+            <li><strong>Blue 15G:</strong> 3–39 kg (pediatric)</li>
+            <li><strong>Yellow 25G:</strong> ≥40 kg adults, 25 mm</li>
+            <li><strong>Orange 45G:</strong> Obese / humeral</li>
+            <li>Insertion: 2–5 seconds</li>
+            <li>Single-use driver head; reusable driver</li>
+          </ul>
+        </div>
+        <div class="box box-blue">
+          <div class="box-title">BIG (Bone Injection Gun)</div>
+          <ul class="clean">
+            <li>Spring-loaded, single-use</li>
+            <li>Adult (blue) and pediatric (red)</li>
+            <li>Consistent insertion depth</li>
+            <li>No drill required — one-handed</li>
+            <li>Good for austere environments</li>
+          </ul>
+        </div>
+        <div class="box box-blue">
+          <div class="box-title">Manual Needle (Cook/Jamshidi)</div>
+          <ul class="clean">
+            <li>Clockwise screw/push technique</li>
+            <li>Lowest cost; no battery</li>
+            <li>More operator-dependent</li>
+            <li>Better size selection for neonates</li>
+            <li>Requires more force in adults</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-title">EZ-IO Insertion — Step-by-Step (Proximal Tibia)</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Position:</strong> Slight knee flexion, heel resting on bed. Small roll under knee. Externally rotate if needed.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Landmark:</strong> Palpate tibial tuberosity → move 2 cm distal + 2 cm medial. You should be on the flat anteromedial surface. Mark with fingernail indent.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Sterile prep:</strong> Chlorhexidine/alcohol. Sterile gloves. (No need for full drape in arrest, but maintain clean technique.)</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Local anesthetic (if conscious):</strong> 1% lidocaine 1–2 mL SC at skin. Then longer needle to periosteum and inject 0.5 mL. Wait 60 sec before insertion.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Needle selection:</strong> Yellow (adult ≥40 kg) or Blue (pediatric). Attach to EZ-IO power driver. Confirm needle is secure.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Insert:</strong> Perpendicular (90°) to bone surface. Apply firm downward pressure to start, then activate driver. Advance until 5 mm mark is visible above skin — feel/hear distinct "give" or loss of resistance as cortex is breached. Stop immediately.</div></div>
+        <div class="step"><div class="step-num">7</div><div class="step-text"><strong>Remove stylet:</strong> Hold hub firmly, unscrew and remove stylet. Attach primed extension set.</div></div>
+        <div class="step"><div class="step-num">8</div><div class="step-text"><strong>Conscious patients — IO lidocaine flush:</strong> Inject 2% preservative-free lidocaine 20–40 mg (1–2 mL) slowly over 60–90 sec BEFORE any fluid or drug push. Prevents severe medullary pain from first flush.</div></div>
+        <div class="step"><div class="step-num">9</div><div class="step-text"><strong>Confirm placement:</strong> Aspirate (marrow looks like thick blood — not always possible). Flush 10 mL NS with slight resistance followed by easy flow. No swelling. Needle stands upright without support.</div></div>
+        <div class="step"><div class="step-num">10</div><div class="step-text"><strong>Secure + label:</strong> EZ-IO stabilizer arm or tape bridge. Label as "IO." Connect pressure bag for volume infusion. Convert to PIV or CVC within 24 hours.</div></div>
+      </div>
+
+      <div class="section-title">IO Pharmacokinetics & Clinical Use</div>
+      <div class="box box-purple">
+        <div class="box-title">IO Drug Delivery — Key Concepts</div>
+        <ul class="clean">
+          <li>Medullary sinusoids → emissary veins → central circulation in &lt;10–30 seconds</li>
+          <li><strong>All IV drugs at identical doses</strong> — no dose adjustment for IO route</li>
+          <li>All ACLS/PALS drugs, blood products (pRBC, FFP, platelets), antibiotics, RSI agents, antiepileptics, vasopressors — all work IO</li>
+          <li>IO blood draws valid for: CBC, BMP, crossmatch, blood culture, lactate (label as IO/venous sample)</li>
+          <li>Note: K⁺ may be slightly elevated from marrow; glucose slightly lower — acknowledge these trends</li>
+          <li><strong>Humeral &gt; tibial</strong> for speed of central delivery — relevant during CPR for epinephrine</li>
+        </ul>
+      </div>
+      <div class="box box-yellow">
+        <div class="box-title">IO Flow Rates</div>
+        <ul class="clean">
+          <li>Gravity flow only: ~75–100 mL/hr (inadequate for resuscitation)</li>
+          <li>Pressure bag (300 mmHg): ~200–250 mL/min</li>
+          <li>Manual syringe push: fastest for drug bolus delivery</li>
+          <li>Never rely on gravity IO alone for volume resus — always pressurize</li>
+        </ul>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">Complications</div>
+        <ul class="clean">
+          <li><strong>Extravasation / compartment syndrome</strong> — most dangerous. Pressurized IO through misplaced needle can cause compartment syndrome in minutes. Check site every 5 min.</li>
+          <li><strong>Infection / osteomyelitis</strong> — rare if aseptic technique + removed &lt;24h. Rate ~0.6%</li>
+          <li><strong>Fat embolism</strong> — rare; more theoretical than clinical</li>
+          <li><strong>Cortex failure</strong> — needle not in medullary space; fluid pools subcutaneously</li>
+          <li><strong>Growth plate injury</strong> — use correct landmarks; proximal tibia IO should be on anteromedial flat surface below tuberosity, not on tuberosity itself</li>
+          <li><strong>Needle fracture</strong> — do not bend or wiggle needle post-insertion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scalp Vein -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#1a2d0d">👶</div>
+      <div class="card-name">Scalp Vein IV — Neonates &amp; Infants</div>
+      <div class="card-tags"><span class="tag tag-pop">Neonate / &lt;12 mo</span><span class="tag tag-diff">Moderate</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=neonatal+scalp+vein+IV+insertion+technique+infant" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Neonatal Scalp Vein IV Insertion
+      </a>
+      <p>Used when peripheral hand/foot access fails in infants. Major scalp veins are valveless (easier threading), superficial, and secure well with tape. Accessed with butterfly or over-the-needle 24–26G.</p>
+      <div class="box box-blue">
+        <div class="box-title">Anatomy — Scalp Veins</div>
+        <ul class="clean">
+          <li><strong>Frontal vein:</strong> Midline forehead, between eyebrows. Easy to see, easy to tape. Paired, valveless.</li>
+          <li><strong>Superficial temporal:</strong> Above and anterior to ear. Palpable in most term neonates.</li>
+          <li><strong>Posterior auricular:</strong> Behind ear, runs toward occiput.</li>
+          <li><strong>Supraorbital:</strong> Above eyebrow, medial. Visible in thin neonates.</li>
+          <li><strong>Occipital:</strong> Posterior scalp. Drainage of posterior scalp veins.</li>
+          <li>All anastomose freely — no directional preference matters for IV use</li>
+        </ul>
+      </div>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>Secure — hard for baby to dislodge unlike limb IVs</li><li>Valveless — easy catheter threading</li><li>Visible even in chubby infants</li><li>Tape fixation excellent on scalp</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Must shave a small area — explain to family first</li><li>Superficial temporal artery runs parallel to vein</li><li>Small gauge = slow flow (meds only, not rapid volume)</li><li>Requires head immobilization throughout</li></ul></div>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">Procedure</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Papoose + immobilize:</strong> Wrap baby in blanket. Dedicated assistant holds head <em>completely still</em> — non-negotiable.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Shave:</strong> Small area over target vein with safety razor or depilatory. Explain to parents beforehand — it grows back.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Engorge:</strong> Rubber band tourniquet around scalp above ears and below occiput. Remove immediately after successful cannulation.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Identify vein direction:</strong> Stroke skin from distal to proximal — vein fills from distal end (centrifugal). Artery fills from proximal end (centripetal). This confirms you have a vein.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Insert 24–26G butterfly or catheter:</strong> Bevel up, 5–10° angle. Advance directly over vein toward the heart. Very gentle — scalp veins collapse easily with excess pressure.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Confirm:</strong> Blood flows freely. No pulsation in tubing. Flushes without resistance or swelling. No blanching.</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-text"><strong>Secure:</strong> Tegaderm + tape bridge with cotton ball underneath hub. Label. Cap protruding needle wings.</div></div>
+        </div>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">⚠ Artery vs Vein Identification</div>
+        <ul class="clean">
+          <li>Artery: pulsatile flow, bright red blood, fills from proximal end, pulsation felt in tubing</li>
+          <li>If arterial: remove immediately, firm pressure 5 minutes. Vasospasm can occur — monitor for blanching/dusky scalp area</li>
+          <li>Both can appear similar visually — always confirm direction of fill before inserting</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CENTRAL VENOUS ═══════════════════ -->
+<div class="panel" id="panel-central">
+
+  <div class="box box-blue" style="margin-bottom:8px">
+    <div class="box-title">CVC Indications in the ED</div>
+    <ul class="clean">
+      <li>Vasopressor infusion requiring central delivery (norepinephrine, vasopressin, phenylephrine, high-dose dopamine)</li>
+      <li>CVP monitoring and ScvO₂ in sepsis (Surviving Sepsis targets)</li>
+      <li>Hypertonic solutions: KCl &gt;40 mEq/L, NaHCO₃, 3% NaCl, 10% calcium chloride</li>
+      <li>Total parenteral nutrition (TPN) — osmolarity &gt;900 mOsm/L requires central</li>
+      <li>No peripheral access obtainable</li>
+      <li>Transvenous cardiac pacing (right IJ direct path to RV)</li>
+      <li>Hemodialysis / therapeutic plasma exchange</li>
+      <li>Placement of pulmonary artery catheter (introducer sheath needed)</li>
+    </ul>
+  </div>
+
+  <!-- IJ CVC -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#0d1f3d">🔵</div>
+      <div class="card-name">Internal Jugular CVC (IJ)</div>
+      <div class="card-tags"><span class="tag tag-pop">Adult / Older Ped</span><span class="tag tag-diff">Moderate–Hard</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=internal+jugular+central+line+IJ+CVC+ultrasound+seldinger+technique" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: IJ Central Line — Ultrasound + Seldinger
+      </a>
+      <p><strong>Most common ED CVC site.</strong> Right IJ preferred: straight anatomical path to SVC → RA junction. Left IJ longer path with sharper angle, higher thoracic duct injury risk.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>Compressible if carotid puncture</li><li>High success rate with US guidance</li><li>Low PTX risk (&lt;0.1% US-guided)</li><li>Right IJ: straight shot to SVC</li><li>Can place during CPR (caution: interruption)</li><li>Ideal for transvenous pacing</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Carotid artery directly adjacent (medial)</li><li>Limits patient neck mobility</li><li>Higher CLABSI rate than subclavian</li><li>Difficult in obesity, short/thick necks</li><li>Air embolism risk with open hub</li></ul></div>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">US-Guided Seldinger Procedure</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Position:</strong> Trendelenburg 15–20°, head rotated 30° contralateral. Avoid over-rotation (stretches and flattens vein). Pillow under shoulders optional.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Maximal sterile barrier:</strong> Cap, mask, sterile gown, sterile gloves, large drape. Full prep with 2% chlorhexidine, allow to dry.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>US survey:</strong> Linear probe. Identify IJ (anterolateral, compressible) and carotid (posteromedial, pulsatile, non-compressible). Check for thrombus. Measure depth.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Local anesthetic:</strong> 1% lidocaine — subcut wheal, then deeper along needle path. Warn patient about pressure.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Finder needle:</strong> Optional 22G to locate vein before 18G introducer needle. Enter at SCM triangle apex or midpoint, aim 45° caudally toward ipsilateral nipple. Advance under real-time US guidance.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Confirm vein entry:</strong> Free return of dark, non-pulsatile blood. Watch US for needle tip within vein lumen. Needle compresses vein wall as it enters — watch for "tent" deformation then pop through.</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-text"><strong>Guidewire:</strong> Hold needle absolutely still. Advance J-wire under US visualization. Monitor ECG — ectopy/PVCs = wire in right heart, pull back 2–3 cm. Wire should advance easily with no resistance.</div></div>
+          <div class="step"><div class="step-num">8</div><div class="step-text"><strong>Dilate:</strong> Nick skin at wire entry with #11 blade. Thread dilator over wire with twisting motion. Remove dilator while keeping wire secured.</div></div>
+          <div class="step"><div class="step-num">9</div><div class="step-text"><strong>Catheter insertion:</strong> Triple-lumen CVC (15–17 cm right IJ; 17–20 cm left IJ). Thread over wire. ALWAYS maintain control of distal wire end during threading.</div></div>
+          <div class="step"><div class="step-num">10</div><div class="step-text"><strong>Confirm + secure:</strong> Aspirate blood from all lumens, flush with NS. Suture hub. Transparent dressing. CXR mandatory: tip should be at SVC-RA junction (T4–T5, carina level). Rule out PTX.</div></div>
+        </div>
+      </div>
+      <div class="box box-yellow">
+        <div class="box-title">Catheter Tip Position Reference</div>
+        <ul class="clean">
+          <li><strong>Ideal:</strong> Lower SVC at SVC-RA junction — T4-T5, at or just below carina on CXR</li>
+          <li><strong>Too far:</strong> Wire/catheter in RV — arrhythmia, perforation risk. Pull back.</li>
+          <li><strong>Too short:</strong> Tip in subclavian or high SVC — flow reduced, CVP unreliable</li>
+          <li><strong>Malposition:</strong> Up IJ on same side, into contralateral subclavian — confirm with CXR always</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subclavian -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#0d2d0d">🟢</div>
+      <div class="card-name">Subclavian Vein CVC</div>
+      <div class="card-tags"><span class="tag tag-pop">Adult</span><span class="tag tag-diff">Hard</span><span class="tag tag-warn">PTX Risk</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=subclavian+central+line+CVC+insertion+technique+infraclavicular" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Subclavian CVC Infraclavicular Technique
+      </a>
+      <p><strong>Lowest CLABSI rate</strong> of all CVC sites. Preferred for long-term access. Highest PTX risk — avoid in coagulopathic patients if alternative available. US guidance via supraclavicular approach now preferred where available.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>Lowest CLABSI rate (~1.3/1000 catheter-days)</li><li>Patient comfort — neck not restricted</li><li>Well-anchored — doesn't kink with head movement</li><li>Preferred for long-term (&gt;5 day) access</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>PTX risk 1–3% (highest of all CVC sites)</li><li>Non-compressible if subclavian artery hit</li><li>Hemothorax risk</li><li>Technically harder in obese, barrel-chested COPD</li><li>US guidance more difficult (clavicle shadow)</li></ul></div>
+      </div>
+      <div class="box box-blue">
+        <div class="box-title">Infraclavicular Landmark Technique</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text">Supine, roll between scapulae. Head neutral or slightly turned away. Arm at side (abduction stretches subclavian vein).</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Entry point: 1 cm below clavicle at junction of medial 1/3 and lateral 2/3.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Needle parallel to frontal plane (almost flat), aim for sternal notch. "Hug" the inferior clavicular surface — subclavian vein is pinned between clavicle and first rib.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Never angle posteriorly (needle hits lung apex). If resistance felt on periosteum, "walk" needle inferiorly until it slides under clavicle.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text">Blood return at 3–5 cm typically. Bevel toward heart for wire passage. Rest Seldinger technique same as IJ.</div></div>
+        </div>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">Absolute Contraindications</div>
+        <ul class="clean">
+          <li>Contralateral pneumothorax — bilateral PTX = fatal. Always place same side as existing PTX if needed.</li>
+          <li>Ipsilateral clavicle fracture — altered anatomy, hematoma</li>
+          <li>Active coagulopathy (prefer IJ or femoral — compressible)</li>
+          <li>Chest wall burns/infection overlying site</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Femoral CVC -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#2d1f0d">🟡</div>
+      <div class="card-name">Femoral Vein CVC</div>
+      <div class="card-tags"><span class="tag tag-pop">All Ages</span><span class="tag tag-diff">Moderate</span><span class="tag tag-warn">High Infection</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=femoral+central+line+CVC+insertion+technique+NAVEL" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Femoral Central Line CVC Technique
+      </a>
+      <p>Easiest CVC. No PTX. No hemothorax. Ideal during <strong>active CPR</strong> (keeps chest accessible). Highest CLABSI — treat as a bridge line and remove within 24–48h when alternatives available.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>No PTX, no hemothorax risk</li><li>Compressible if femoral artery punctured</li><li>Doesn't interrupt CPR</li><li>Easiest landmark approach</li><li>Good in coagulopathy</li><li>Rapid and reliable</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Highest CLABSI rate (groin flora, moisture)</li><li>DVT / PE risk</li><li>Compromised during abdominal compression (CPR, pelvic trauma)</li><li>Drug delivery to central circulation slower during cardiac arrest (need catheter tip above diaphragm)</li><li>Limits ambulation, patient discomfort</li></ul></div>
+      </div>
+      <div class="box box-blue">
+        <div class="box-title">Anatomy — NAVEL Mnemonic</div>
+        <p>(Lateral → Medial below inguinal ligament): <strong>N</strong>erve, <strong>A</strong>rtery, <strong>V</strong>ein, <strong>E</strong>mpty space, <strong>L</strong>ymphatics</p>
+        <ul class="clean">
+          <li>Femoral vein: 1 cm medial to femoral artery pulsation</li>
+          <li>Entry: 2–3 cm below inguinal ligament (midpoint ASIS to pubic tubercle)</li>
+          <li>Needle angle: 45°, aimed cephalad toward umbilicus</li>
+          <li>Typical depth: 2–4 cm; US guidance in obese patients (BMI &gt;30)</li>
+          <li>For CPR drug delivery: use 20 cm catheter (tip above diaphragm)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- UVC -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#2d0d2d">🍼</div>
+      <div class="card-name">Umbilical Venous Catheter (UVC) — Neonates</div>
+      <div class="card-tags"><span class="tag tag-pop">Neonate &lt;7–14 days</span><span class="tag tag-diff">Moderate</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=umbilical+venous+catheter+UVC+insertion+neonatal+resuscitation" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: UVC Insertion Neonatal Resuscitation
+      </a>
+      <p>Primary emergency vascular access in neonatal resuscitation. Patent for 7–14 days. Umbilical vein = large, thin-walled, single vessel at 12 o'clock on cut cord.</p>
+      <div class="grid2">
+        <div class="box box-blue">
+          <div class="box-title">Anatomy on Cut Cord</div>
+          <ul class="clean">
+            <li><strong>1 Vein (UV):</strong> Large, thin-walled, oval, superior (12 o'clock)</li>
+            <li><strong>2 Arteries (UA):</strong> Small, thick-walled, round, inferior (4 & 8 o'clock)</li>
+            <li>Vein: umbilicus → ductus venosus → left portal vein → IVC</li>
+            <li>Arteries: → iliac arteries → aorta (for UAC monitoring)</li>
+          </ul>
+        </div>
+        <div class="box box-blue">
+          <div class="box-title">Depth Calculation</div>
+          <ul class="clean">
+            <li><strong>Emergency (immediate resus):</strong> Insert 2–4 cm below skin until blood flows freely. Use this depth in delivery room.</li>
+            <li><strong>Definitive position:</strong> BW(kg) × 3 + 9 cm for high position (tip at IVC-RA junction, T8–T10 on CXR)</li>
+            <li>Alternatively: shoulder-umbilicus distance (cm) × 0.6 + 1</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">Procedure</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Prep:</strong> Sterile drape around cord. Betadine/chlorhexidine. Cut cord stump 1–2 cm from skin with sterile blade. Identify vessels.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Flush catheter:</strong> 3.5 Fr (premature/small) or 5 Fr (term neonate). Flush with NS, attach 3-way stopcock. Eliminate all air bubbles (air embolism risk).</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Dilate vein:</strong> Use curved mosquito forceps to gently dilate the UV lumen. Tease open rather than force.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Insert:</strong> Advance catheter gently into UV. For emergency: stop at 2–4 cm when free blood aspiration occurs. Flush confirms position.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Resistance:</strong> If resistance felt at 4–6 cm, catheter may be entering portal vein branch. Pull back slightly, rotate, re-advance. Never force.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Secure:</strong> Purse-string suture on Wharton's jelly + tape bridge. CXR for definitive position confirmation before hypertonic/vasoactive infusions.</div></div>
+        </div>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">UVC Complications</div>
+        <ul class="clean">
+          <li>Portal vein thrombosis / portal hypertension (long-term complication of malposition in portal vein)</li>
+          <li>Hepatic necrosis — hypertonic/vasoactive meds through malpositioning in hepatic vein</li>
+          <li>Cardiac tamponade — catheter advanced too far into RA/pericardium</li>
+          <li>Air embolism — keep hubs capped; all connections must be de-aired</li>
+          <li>Infection / omphalitis — maintain strict asepsis; remove as soon as alternatives established</li>
+          <li>Arrhythmia — wire/catheter stimulating atrial wall if advanced too far</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ARTERIAL ═══════════════════ -->
+<div class="panel" id="panel-arterial">
+  <div class="box box-blue" style="margin-bottom:8px">
+    <div class="box-title">Arterial Line Indications</div>
+    <ul class="clean">
+      <li>Continuous hemodynamic monitoring — hemodynamically unstable, vasopressor-dependent, post-cardiac arrest</li>
+      <li>Frequent ABG sampling (&gt;3–4/day) — MV management, DKA, respiratory failure</li>
+      <li>Beat-to-beat BP monitoring — titratable vasoactive infusions, high-risk procedures</li>
+      <li>Unreliable NIBP — obesity, arrhythmia, severe vasoconstriction, repeated cycling interference</li>
+      <li>Waveform analysis for fluid responsiveness: SVV &gt;13% (PPV &gt;13%) in mechanically ventilated patient = fluid responsive</li>
+      <li>ECMO cannulation (femoral arterial)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#2d0d0d">❤️</div>
+      <div class="card-name">Radial Arterial Line</div>
+      <div class="card-tags"><span class="tag tag-pop">All Ages</span><span class="tag tag-speed">First-Line Arterial</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=radial+arterial+line+insertion+technique+seldinger+wrist" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Radial Arterial Line Insertion
+      </a>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>Superficial, easily palpable in most patients</li><li>Excellent collateral via ulnar artery (palmar arch)</li><li>Easily compressible if hemorrhage/hematoma</li><li>Familiar, well-established technique</li><li>Low risk of major limb ischemia</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Absent/damped waveform in profound shock</li><li>Small caliber in neonates / infants</li><li>Positional — dorsiflexion required; kinks with flexion</li><li>Thrombosis (5–25% develop asymptomatic occlusion)</li></ul></div>
+      </div>
+      <div class="box box-blue">
+        <div class="box-title">Modified Allen Test</div>
+        <ul class="clean">
+          <li>Compress both radial + ulnar arteries → make fist until hand blanches → release ulnar pressure only</li>
+          <li><strong>Normal (positive):</strong> Hand flushes pink within ≤7 sec — safe to cannulate radial</li>
+          <li><strong>Abnormal (negative):</strong> &gt;10 sec to flush — poor ulnar collateral, increased ischemia risk</li>
+          <li>Allen test has low sensitivity/specificity. Duplex US more reliable. Most practitioners proceed if any doubt and monitor closely.</li>
+        </ul>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">Procedure (Direct + Seldinger)</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Position:</strong> Wrist dorsiflexed 45–60° (small towel roll or IV bag under wrist). Secure with tape to arm board or have assistant hold firmly.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Locate:</strong> Radial pulse between FCR tendon (medial) and radial styloid (lateral), at proximal wrist crease.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Prep + local:</strong> Chlorhexidine. 1% lidocaine 0.3–0.5 mL SC wheal — avoid excessive volume (distorts anatomy, obscures pulse).</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Direct catheter-over-needle:</strong> 20G angiocath, bevel up, 30–45° angle. Advance until pulsatile bright red flash. Drop angle to 10°. Advance 1–2 mm further. Thread catheter. Or: transfixion technique — pass through both walls, withdraw stylet, pull back slowly until pulsatile flow returns, then advance catheter.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Seldinger (preferred in difficult cases):</strong> 20G needle → confirm pulsatile flow → 0.025" wire → remove needle → 20G 8 cm arterial catheter over wire → remove wire → connect.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Connect:</strong> To pressurized transducer tubing (300 mmHg NS bag). Confirm good waveform: sharp upstroke, dicrotic notch visible. Flush. Secure with suture or StatLock + transparent dressing.</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-text"><strong>Check hand circulation:</strong> Confirm hand warm, pink, capillary refill &lt;2 sec. Reassess hourly.</div></div>
+        </div>
+      </div>
+      <div class="box box-purple">
+        <div class="box-title">Waveform Interpretation — Quick</div>
+        <ul class="clean">
+          <li><strong>Normal:</strong> Sharp upstroke, systolic peak, dicrotic notch, smooth diastolic runoff</li>
+          <li><strong>Overdamped (flat, wide):</strong> Air bubble, kinked catheter, thrombus, flush solution empty. Dynamic response test: fast flush → undershoot + single oscillation = overdamped.</li>
+          <li><strong>Underdamped (spiky, exaggerated):</strong> Falsely high systolic, falsely low diastolic. Resonance artifact. Use mean arterial pressure (MAP) — most reliable in any dampening state.</li>
+          <li><strong>MAP = DBP + 1/3(SBP − DBP):</strong> Use MAP for clinical decisions when waveform quality poor.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#3d1a0d">🔴</div>
+      <div class="card-name">Femoral Arterial Line</div>
+      <div class="card-tags"><span class="tag tag-pop">Adult / Larger Ped</span><span class="tag tag-diff">Moderate</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=femoral+arterial+line+insertion+seldinger+technique" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Femoral Arterial Line Technique
+      </a>
+      <p>Preferred when radial unavailable — profound vasoconstriction/shock abolishes radial pulse. Provides central aortic pressure (more accurate than peripheral). ECMO cannulation site.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ Advantages</div><ul class="clean"><li>Large vessel — palpable even in severe shock</li><li>Central aortic pressure (more accurate than radial)</li><li>ECMO arterial access</li><li>Reliable in profound hypotension</li></ul></div>
+        <div class="cons"><div class="cons-title">✗ Disadvantages</div><ul class="clean"><li>Retroperitoneal hematoma if high puncture above inguinal ligament</li><li>Groin infection risk</li><li>Leg ischemia (less common than feared — good collateral)</li><li>Less accessible during chest compressions</li></ul></div>
+      </div>
+      <div class="box box-blue">
+        <div class="box-title">Technique</div>
+        <ul class="clean">
+          <li>Landmark: femoral artery at midpoint of inguinal ligament (ASIS to pubic symphysis)</li>
+          <li>US guidance strongly recommended — especially in obese and shocked patients</li>
+          <li>Seldinger: 18G or 20G needle → pulsatile bright red flash → 0.035" wire → skin nick → 4–5 Fr arterial catheter or 10–15 cm 20G catheter</li>
+          <li>Confirm: bright red pulsatile flow + good arterial waveform</li>
+          <li>Complication: if above inguinal ligament → retroperitoneal hematoma (non-compressible) → vascular surgery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#0d2d2d">🔵</div>
+      <div class="card-name">Alternative Arterial Sites</div>
+      <div class="card-tags"><span class="tag tag-pop">Variable</span><span class="tag tag-rare">Less Common</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <table class="tbl">
+        <thead><tr><th>Site</th><th>Landmark</th><th>Collateral</th><th>Risk</th><th>Use When</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Dorsalis Pedis</strong></td><td>Dorsum foot, lateral to EHL tendon</td><td>Posterior tibial (plantar arch)</td><td>PVD, positional with plantar flexion</td><td>ICU standard, radial/femoral failed</td></tr>
+          <tr><td><strong>Posterior Tibial</strong></td><td>Posterior to medial malleolus</td><td>Dorsalis pedis</td><td>Kinks with plantar flexion</td><td>Alternative to dorsalis pedis</td></tr>
+          <tr><td><strong>Ulnar</strong></td><td>Medial wrist, lateral to FCU</td><td>Radial (palmar arch)</td><td>Deeper, US guidance needed</td><td>Failed radial + good Allen test</td></tr>
+          <tr><td><strong>Brachial</strong></td><td>Antecubital fossa, medial to biceps tendon</td><td>NONE (end artery)</td><td>⚠ High ischemia risk — no collateral</td><td>Avoid if possible. Last resort only.</td></tr>
+          <tr><td><strong>Axillary</strong></td><td>Axillary fossa, medial to humerus</td><td>Subscapular collateral</td><td>Brachial plexus injury, hematoma</td><td>Large vessel, Seldinger, US-guided</td></tr>
+          <tr><td><strong>Superficial Temporal</strong></td><td>Pre-auricular, above tragus</td><td>None (cerebral territory)</td><td>⚠ Cerebral ischemia risk</td><td>Neonates/infants only — absolute last resort</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SPECIAL ACCESS ═══════════════════ -->
+<div class="panel" id="panel-special">
+
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#2d1f0d">🔪</div>
+      <div class="card-name">Saphenous Vein Cutdown</div>
+      <div class="card-tags"><span class="tag tag-pop">All Ages</span><span class="tag tag-diff">Hard</span><span class="tag tag-warn">Last Resort</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=saphenous+vein+cutdown+emergency+surgical+access+technique" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Saphenous Vein Cutdown Technique
+      </a>
+      <p>True surgical emergency access. Used when all percutaneous access failed and patient is dying. Great saphenous vein is constant, predictable, never collapses regardless of shock state.</p>
+      <div class="grid2">
+        <div class="box box-blue">
+          <div class="box-title">Anatomy</div>
+          <ul class="clean">
+            <li>Great saphenous vein: 1 cm anterior + 1 cm superior to medial malleolus</li>
+            <li>Consistent in all patients — even in profound shock</li>
+            <li>Saphenous nerve runs directly adjacent (posterior) — avoid</li>
+            <li>Alternative site: anteromedial thigh, 4 cm below saphenofemoral junction</li>
+            <li>Can accommodate 14–16G catheter or larger-bore cannula</li>
+          </ul>
+        </div>
+        <div class="box box-yellow">
+          <div class="box-title">Indication Threshold</div>
+          <ul class="clean">
+            <li>All PIV attempts failed</li>
+            <li>IO unavailable, failed, or contraindicated bilaterally</li>
+            <li>CVC impossible or taking too long in extremis</li>
+            <li>Consider in pediatric burns/trauma as primary surgical access</li>
+          </ul>
+        </div>
+      </div>
+      <div class="box box-green">
+        <div class="box-title">Step-by-Step Procedure</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Setup:</strong> Sterile field. Scalpel (#10 or #15), curved mosquito hemostats ×2, iris scissors, 2× 2-0 absorbable or silk ties, 14–16G angiocath or IV cannula.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Prep + local:</strong> Betadine/chlorhexidine over medial malleolus. 1% lidocaine if patient has any sensation.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Incision:</strong> Transverse or longitudinal skin incision 2–3 cm, 1 cm anterior + 1 cm superior to medial malleolus.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Blunt dissection:</strong> Curved hemostat, open and spread perpendicular to vein. Isolate vein (glistening, white/blue, compressible) from surrounding fat. Avoid sharp dissection near vein.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Encircle vein:</strong> Pass curved hemostat behind isolated vein. Thread 2 ties beneath vein — one proximal, one distal, 1–1.5 cm apart.</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Control:</strong> Tie distal ligature to prevent backflow. Hold proximal ligature loose (will secure catheter).</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-text"><strong>Venotomy:</strong> Elevate vein anterior wall with fine forceps. Nick superior wall with pointed iris scissors (small transverse nick — do NOT transect vein fully).</div></div>
+          <div class="step"><div class="step-num">8</div><div class="step-text"><strong>Insert catheter:</strong> Guide catheter tip into venotomy using hemostat as guide. Advance proximally toward heart. Confirm with free blood return.</div></div>
+          <div class="step"><div class="step-num">9</div><div class="step-text"><strong>Secure:</strong> Tie proximal ligature around vein + catheter to hold in place. Flush — high flow confirms correct placement.</div></div>
+          <div class="step"><div class="step-num">10</div><div class="step-text"><strong>Close:</strong> Interrupted absorbable sutures to skin. Cover with occlusive dressing. High infection risk — remove within 24–48h.</div></div>
+        </div>
+      </div>
+      <div class="box box-red">
+        <div class="box-title">Critical Pitfalls</div>
+        <ul class="clean">
+          <li><strong>Mistaking saphenous nerve for vein:</strong> Nerve = white cord-like, no visible lumen, cannot be compressed open. Incise only after confirming lumen.</li>
+          <li><strong>Transecting vein:</strong> Ties both ends before venotomy — prevents runaway hemorrhage</li>
+          <li><strong>Catheter going distally:</strong> Always confirm catheter tip is advancing toward heart (proximal direction)</li>
+          <li><strong>Venotomy too large:</strong> Catheter will not seal; bleeding around entry site</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Existing access -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#0d2d1a">📌</div>
+      <div class="card-name">Existing Access — PICC / Midline / Port / Tunneled CVC</div>
+      <div class="card-tags"><span class="tag tag-pop">All</span><span class="tag tag-speed">Use If Present</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=PICC+line+access+port-a-cath+huber+needle+use+existing+central+access" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: PICC / Port-a-Cath Access Technique
+      </a>
+      <div class="box box-red" style="margin-bottom:8px">
+        <div class="box-title">⚠ Midline ≠ PICC — Critical Distinction</div>
+        <p>Both exit the arm and look identical externally. A <strong>midline catheter tip</strong> sits at the axillary/upper arm level — it is peripheral. A <strong>PICC tip</strong> sits in the SVC — it is central. Never give vasopressors, KCl &gt;40 mEq/L, TPN, or vesicants via midline. Check documentation, insertion length, and CXR before assuming.</p>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Device</th><th>Tip Location</th><th>Safe To Give</th><th>NOT Safe To Give</th><th>ED Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PICC</strong></td><td>SVC / CAJ</td><td>All central drugs, vasopressors, TPN, all blood products, vesicants</td><td>Power injection unless labeled "power PICC"</td><td>Confirm placement CXR before use. Flush with 10 mL NS, check for resistance/pain.</td></tr>
+          <tr><td><strong>Midline</strong></td><td>Axillary / upper basilic</td><td>Isotonic fluids, compatible meds (pH 5–9, osmolarity &lt;600)</td><td>Vasopressors, TPN, hypertonic saline, vesicants, KCl &gt;40 mEq/L</td><td>Check insertion length (&lt;20 cm = likely midline). If unclear → treat as peripheral only.</td></tr>
+          <tr><td><strong>Port-a-Cath</strong></td><td>SVC (central)</td><td>All central drugs — same as PICC</td><td>Standard IV needles destroy septum permanently</td><td>Requires Huber non-coring needle. Access under sterile conditions. Flush 10 mL NS.</td></tr>
+          <tr><td><strong>Tunneled CVC</strong> (Hickman, Broviac)</td><td>SVC / RA junction</td><td>All central drugs, blood products</td><td>Confirm each lumen patent before use</td><td>Subcutaneous Dacron cuff. Lock with heparin or tPA if occluded.</td></tr>
+          <tr><td><strong>HD Catheter</strong></td><td>SVC / RA</td><td>Emergency IV access if truly no other option</td><td>Routine medication unless cleared with nephrology</td><td>Very large bore. Confirm with Nephrology. Risk of clot disruption. Flush with high-volume heparin lock.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- UAC -->
+  <div class="card">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="card-icon" style="background:#2d0d1a">🍼</div>
+      <div class="card-name">Umbilical Arterial Catheter (UAC) — Neonates</div>
+      <div class="card-tags"><span class="tag tag-pop">Neonate &lt;7 days</span><span class="tag tag-rare">NICU / Delivery</span><span class="tag tag-diff">Hard</span></div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <a class="yt-link" href="https://www.youtube.com/results?search_query=umbilical+artery+catheter+UAC+neonatal+insertion+technique" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.8 2 12 2 12 2s-4.8 0-7.3.1c-.6.1-1.9.1-3 1.3C.8 4.2.5 6.2.5 6.2S.2 8.5.2 10.8v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.6 12 21.7 12 21.7s4.8 0 7.3-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.3.3-4.6v-2.1c0-2.3-.3-4.6-.3-4.6zm-13.8 9.4V8.4l8.1 3.6-8.1 3.6z"/></svg>
+        Watch on YouTube: Umbilical Artery Catheter Insertion
+      </a>
+      <p>Provides continuous arterial BP + frequent ABG sampling in critically ill neonates. NICU/neonatology territory primarily but every ED physician should understand it for sick neonates.</p>
+      <div class="grid2">
+        <div class="box box-blue">
+          <div class="box-title">Key Anatomy + Depth</div>
+          <ul class="clean">
+            <li>Arteries: 2, thick-walled, small, at 4 o'clock and 8 o'clock on cord cross-section</li>
+            <li>Course: umbilicus → anterior abdominal wall → iliac arteries → aorta</li>
+            <li><strong>High position (preferred):</strong> T6–T9 (above celiac, renal, mesenteric arteries). Depth = BW(kg) × 3 + 9 cm.</li>
+            <li><strong>Low position:</strong> L3–L5 (below renals). Depth = BW(kg) + 7 cm.</li>
+            <li>Avoid mid-position (T10–L2) — renal/mesenteric artery territory</li>
+          </ul>
+        </div>
+        <div class="box box-red">
+          <div class="box-title">Complications</div>
+          <ul class="clean">
+            <li>Vasospasm → lower extremity pallor/cyanosis (remove immediately if blanching)</li>
+            <li>Thromboembolism → renal, mesenteric, lower limb</li>
+            <li>Aortic thrombosis (catastrophic) — rare</li>
+            <li>Infection / omphalitis</li>
+            <li>NOT for volume resuscitation (arterial!)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ DECISION GUIDE ═══════════════════ -->
+<div class="panel" id="panel-decision">
+  <div class="section-title">Clinical Scenario Matrix</div>
+  <table class="tbl">
+    <thead><tr><th>Scenario</th><th>First Choice</th><th>Second Choice</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Adult cardiac arrest</strong></td><td>IO proximal tibia or humerus (humeral preferred for drug delivery)</td><td>Large PIV if already in; femoral CVC (no CPR interruption)</td><td>Do not delay CPR for IV. IO &lt;60 sec. Humeral IO → fastest central drug delivery.</td></tr>
+      <tr><td><strong>Pediatric cardiac arrest</strong></td><td>IO proximal tibia (PALS: &gt;90 sec failed PIV → go IO)</td><td>PIV if already in; UVC if neonate</td><td>IO same dose as IV. Never delay resus for access.</td></tr>
+      <tr><td><strong>Neonatal resus (delivery room)</strong></td><td>UVC at 2–4 cm (emergency depth)</td><td>IO distal femur or proximal tibia</td><td>UVC fastest central access in neonate. IO works when UVC unavailable or time critical.</td></tr>
+      <tr><td><strong>Massive hemorrhage / trauma</strong></td><td>2× 14–16G PIV bilateral antecubital fossa</td><td>IO (tibial bilateral) + pressure bags if PIV fails</td><td>Two large-bore PIVs outperform any CVC for volume. IO with 300 mmHg bag second-best.</td></tr>
+      <tr><td><strong>Septic shock + vasopressors</strong></td><td>Large PIV (bridge, max 60 min) → IJ CVC ASAP</td><td>IO bridge while CVC being set up</td><td>Peripheral NE acceptable short-term at AC fossa. Central within 1–2 hours ideally.</td></tr>
+      <tr><td><strong>DKA / metabolic emergency</strong></td><td>Large PIV (18–20G) × 2</td><td>CVC if access fails or concentrated K needed</td><td>Rarely need CVC. Avoid KCl &gt;40 mEq/L peripherally.</td></tr>
+      <tr><td><strong>Status epilepticus — no IV</strong></td><td>IO immediately (same doses as IV for benzodiazepines)</td><td>IM midazolam if no access at all (0.2 mg/kg)</td><td>Midazolam IM fastest if truly no access. IO for levetiracetam, valproate, phenytoin if IV fails.</td></tr>
+      <tr><td><strong>Active CPR — drug delivery</strong></td><td>Humeral IO (fastest to central) → tibial IO</td><td>Femoral CVC (doesn't interrupt CPR)</td><td>IJ/subclavian CVC placement requires stopping compressions. Avoid until ROSC.</td></tr>
+      <tr><td><strong>Coagulopathic patient</strong></td><td>Large PIV / IO</td><td>Femoral CVC (compressible); IJ CVC (compressible)</td><td>Avoid subclavian — non-compressible, highest PTX/hemothorax risk. INR &gt;2 or platelets &lt;50 → prefer femoral.</td></tr>
+      <tr><td><strong>Morbidly obese</strong></td><td>USGPIV (basilic/brachial upper arm)</td><td>EJV; IO if urgent</td><td>US mandatory for all CVC in obese. Subclavian landmark approach especially dangerous — anatomy obscured.</td></tr>
+      <tr><td><strong>IV drug user / DIVA</strong></td><td>USGPIV upper arm (basilic, brachial)</td><td>EJV; IO for emergency; femoral CVC if needed</td><td>Don't waste time on failed peripheral sticks. USGPIV first. IO is never wrong in acute situation.</td></tr>
+      <tr><td><strong>Pediatric — need vasopressors</strong></td><td>PIV (if adequate bore) + urgent IJ or femoral CVC</td><td>IO bridge to CVC</td><td>Children tolerate peripherally dosed low-concentration NE short-term. Central access is priority.</td></tr>
+      <tr><td><strong>Continuous BP monitoring needed</strong></td><td>Radial arterial line</td><td>Femoral arterial line if radial fails or absent in shock</td><td>Arterial line is monitoring only — never for fluid resus. Don't confuse with IV access.</td></tr>
+      <tr><td><strong>All access failed — dying patient</strong></td><td>IO (any site available)</td><td>Saphenous vein cutdown</td><td>IO almost always succeeds. Cutdown is true last resort. Don't skip IO — it works 95%+ of the time.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">Pediatric Access by Age</div>
+  <table class="tbl">
+    <thead><tr><th>Age Group</th><th>Preferred PIV Sites</th><th>IO Site</th><th>Central / Emergency Options</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Premature / neonate &lt;28 days</strong></td><td>Dorsum hand, dorsum foot, scalp (frontal/temporal)</td><td>Distal femur (primary), then proximal tibia</td><td>UVC (primary emergency), UAC (monitoring); IO</td></tr>
+      <tr><td><strong>Term neonate &lt;4 weeks</strong></td><td>Dorsum hand/foot, antecubital, scalp</td><td>Proximal tibia (primary)</td><td>UVC (&lt;14 days), IO, IJ CVC (large experienced hands)</td></tr>
+      <tr><td><strong>Infant 1–12 months</strong></td><td>Dorsum hand/foot, antecubital, scalp if needed</td><td>Proximal tibia</td><td>IO; femoral CVC; IJ CVC rare</td></tr>
+      <tr><td><strong>Toddler 1–3 years</strong></td><td>Antecubital, dorsum hand/foot</td><td>Proximal tibia</td><td>IO; femoral CVC; radial arterial line if needed</td></tr>
+      <tr><td><strong>Child 3–12 years</strong></td><td>Antecubital (primary), dorsum hand</td><td>Proximal tibia</td><td>IJ CVC, femoral CVC, radial arterial line</td></tr>
+      <tr><td><strong>Adolescent &gt;12 years</strong></td><td>Same as adult — antecubital primary</td><td>Proximal tibia, proximal humerus</td><td>Same as adult — IJ, femoral, subclavian CVC; radial artline</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">CVC Site Selection — Decision Matrix</div>
+  <table class="tbl">
+    <thead><tr><th>Factor</th><th>Prefer IJ</th><th>Prefer Subclavian</th><th>Prefer Femoral</th></tr></thead>
+    <tbody>
+      <tr><td>Active CPR</td><td>⚠ Interrupts CPR</td><td>⚠ Interrupts CPR</td><td>✓ Best — keep chest clear</td></tr>
+      <tr><td>Coagulopathy</td><td>✓ Compressible</td><td>✗ Avoid</td><td>✓ Best compressible</td></tr>
+      <tr><td>CLABSI prevention</td><td>Moderate risk</td><td>✓ Lowest risk</td><td>✗ Highest risk</td></tr>
+      <tr><td>Transvenous pacing</td><td>✓ Right IJ — direct path to RV</td><td>— Difficult angle</td><td>✗ Too far, difficult to pace</td></tr>
+      <tr><td>Long-term (&gt;5d)</td><td>Poor</td><td>✓ Best</td><td>✗ Remove ASAP</td></tr>
+      <tr><td>Obesity / poor landmarks</td><td>✓ US-guided reliable</td><td>✗ Dangerous without US</td><td>✓ US-guided reliable</td></tr>
+      <tr><td>Pneumothorax risk</td><td>Low (&lt;0.1% US-guided)</td><td>Highest (1–3%)</td><td>None</td></tr>
+      <tr><td>Cervical spine injury</td><td>✗ Requires neck positioning</td><td>✓ No neck movement</td><td>✓ No positioning issue</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════ PEARLS & PITFALLS ═══════════════════ -->
+<div class="panel" id="panel-pearls">
+  <div class="section-title">Clinical Pearls 💎</div>
+
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>The 2-attempt rule:</strong> Failed PIV twice in a crashing patient — call IO. Ten minutes chasing a vein in a dying patient is malpractice. IO in &lt;60 seconds with EZ-IO. Full ACLS drugs, same doses.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>Large bore wins volume:</strong> 14G PIV = ~330 mL/min. Triple-lumen CVC lumen = ~60 mL/min. For trauma and massive hemorrhage, two 14G antecubitals + pressure bags will always outperform any CVC on flow rate. Use CVC for vasopressors, not volume.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>Humeral IO in cardiac arrest:</strong> Proximal humerus IO reaches central circulation faster than tibial IO — through axillary vein → subclavian → SVC. In adult cardiac arrest, use humeral IO for epinephrine if tibial already placed for fluids.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>IO conscious pain management:</strong> Always inject 2% lidocaine 20–40 mg IO slowly over 60–90 seconds BEFORE any fluid push in an awake patient. The medullary pain from rapid IO infusion without lidocaine pretreatment is described as severe burning — don't skip this.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>External jugular — stop overlooking it:</strong> Large, visible, no PTX, no hemothorax, no air embolism risk vs subclavian, no sterile barrier, no CXR. In difficult peripheral access before you call for IO or CVC — look at the neck. EJV is often the fastest large-bore access you'll get.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>UVC emergency depth:</strong> In a neonatal crash, don't waste time calculating exact UVC length. Insert 2–4 cm below skin until you get free blood return. Drug delivery works at this depth. Get definitive CXR confirmation after stabilizing.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>Vasopressors peripherally — short term OK:</strong> Norepinephrine at AC fossa through 18G minimum for up to 60 min is supported by data. Inspect every 5–10 min. Extravasation antidote: phentolamine 5 mg in 10 mL NS SC around site. Don't wait for CVC to start pressors in shock.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>Use MAP, not systolic, when arterial waveform is dampened:</strong> In shock with poor waveform quality, mean arterial pressure (MAP) is the most reliable reading regardless of dampening artifact. Target MAP ≥65 (≥55 in post-cardiac arrest). Systolic may be spuriously low (overdamped) or high (underdamped).</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>USGPIV with long catheter:</strong> Any deep vein accessed under US (&gt;1 cm depth) requires a 4.5–6 cm catheter. A standard 3.2 cm (1.25 inch) catheter only sits 3–5 mm in the lumen of a deep basilic vein. It will be positional and fail within hours.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>IO blood draws are valid:</strong> CBC, BMP, crossmatch, blood culture, coagulation studies, blood gas — all valid from IO samples. Label as "IO/venous" and communicate to lab. K⁺ may be slightly elevated from marrow; glucose slightly lower. These trends are predictable, not disqualifying.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>Right IJ for transvenous pacing:</strong> Right IJ to RV is the straightest anatomical path. If you need emergency transvenous pacing, go right IJ with introducer sheath + balloon-tipped pacing catheter. Left IJ, subclavian, and femoral routes are more tortuous and harder to float.</div></div>
+  <div class="pearl"><div class="pearl-icon">💎</div><div class="pearl-text"><strong>Parallel strategy in extremis:</strong> IO bridge while setting up CVC is the right move. Don't hold resus waiting for central access. IO buys you time. Insert IO → start resus → meanwhile prep CVC site → place CVC → confirm → transition infusions → pull IO.</div></div>
+
+  <div class="section-title">Pitfalls & Traps ⚠️</div>
+
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>IO in fractured limb:</strong> Absolute contraindication. Fluid escapes through fracture line. Can cause compartment syndrome in minutes. In bilateral lower extremity trauma → bilateral humeral IO or sternal FAST1. Identify fractures before IO site selection.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>IO compartment syndrome:</strong> The most dangerous IO complication. Misplaced IO needle + pressurized bag = compartment syndrome in &lt;10 minutes. Check insertion site every 5 minutes during pressurized infusion. Tense swelling + pain out of proportion = stop IO immediately, assess compartments, involve surgery.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>IO cortex failure:</strong> If the needle wobbles, feels loose, or flushing causes visible swelling rather than easy flow — the needle is subcutaneous, not intraosseous. Remove it. Do not reattempt the same site (fluid already leaked into soft tissue around cortex defect). Go to new site or opposite limb.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>Scalp artery cannulation:</strong> Superficial temporal artery parallels the temporal vein. Pulsatile bright red flash, pulsatile tubing, or baby scalp blanching on flush = arterial. Remove immediately, firm pressure 5 minutes. Vasospasm can cause a dusky scalp patch — monitor closely. Always confirm vein direction of fill before inserting.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>UVC portal vein malposition:</strong> Emergency UVC at 2–4 cm is safe — just below umbilicus. If advanced further without CXR confirmation, tip may enter portal vein or hepatic vein. Giving vasoactive/hypertonic drugs there causes hepatic necrosis. Get CXR before using for anything other than emergency epinephrine/saline.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>Midline ≠ PICC — lethal if confused:</strong> They look identical externally. Midline tip = axilla (peripheral). PICC tip = SVC (central). Vasopressors, TPN, KCl &gt;40 mEq/L, or hypertonic saline through a midline → tissue necrosis, thrombosis, serious harm. Always verify catheter documentation and tip position before infusing potent drugs.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>CXR before CVC use:</strong> Always confirm position before starting vasoactive drugs or hypertonic infusions. Malpositioned CVC (internal mammary artery, contralateral subclavian, IJ loop, too deep into RV) will not deliver drugs reliably and can cause mediastinal infusion or perforation. This is non-negotiable.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>Arterial CVC placement:</strong> If you suspect CVC placed in carotid or subclavian artery (pulsatile bright red blood, transducer shows arterial waveform, patient deteriorates) — do NOT remove the catheter. Uncontrolled hemorrhage. Leave catheter in situ, apply gentle pressure around it, call vascular surgery immediately. May require surgical or endovascular repair.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>Air embolism during CVC:</strong> Open hub + upright patient + deep inspiration = air entrainment. Keep all hubs capped when not in use. Trendelenburg throughout procedure. Patient Valsalva during wire/catheter exchange. Suspected air embolism: Durant's maneuver (left lateral decubitus + Trendelenburg), 100% O₂, aspiration via CVC if air in RA, consider hyperbaric O₂.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>Guidewire retention:</strong> Never release both hands from the guidewire during CVC insertion. Always maintain control of the distal (outside the body) end. Lost guidewires require IR retrieval. This is a never-event that is entirely preventable.</div></div>
+  <div class="pit"><div class="pearl-icon">⚠️</div><div class="pearl-text"><strong>Subclavian in coagulopathy:</strong> Subclavian artery puncture is not compressible. In a patient with INR &gt;2 or platelets &lt;50, a subclavian arterial injury can produce a massive hemothorax before you realize what happened. Go femoral or IJ in all coagulopathic patients unless a very specific indication exists.</div></div>
+
+  <div class="section-title">High-Yield Comparison Table</div>
+  <table class="tbl">
+    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>Can all IV drugs be given IO at same dose?</td><td>Yes. ACLS drugs, vasopressors, antibiotics, blood products, RSI agents, antiepileptics — all same dose.</td></tr>
+      <tr><td>IO vs femoral CVC during CPR — which is better?</td><td>IO — faster placement, no CPR interruption. Humeral IO reaches central circulation faster. Femoral CVC acceptable if IO unavailable; use 20 cm catheter for central drug delivery.</td></tr>
+      <tr><td>Midline vs PICC — can I give norepinephrine?</td><td>PICC: yes. Midline: absolutely NO — peripheral tip causes necrosis.</td></tr>
+      <tr><td>Is EJV a central line?</td><td>No. Peripheral. No CXR needed. Still unsuitable for vesicants long-term. Good flow, no PTX risk.</td></tr>
+      <tr><td>How long can IO stay in?</td><td>Maximum 24 hours. Convert to PIV or CVC ASAP. After 24h: osteomyelitis risk increases significantly.</td></tr>
+      <tr><td>UVC window in neonates?</td><td>7–14 days. After that, vessel fibroses. At 3 weeks → go IO or PIV.</td></tr>
+      <tr><td>Subclavian vs IJ for bleeding/coagulopathy?</td><td>IJ or femoral — both compressible if arterial puncture. Subclavian is non-compressible: avoid in coagulopathy.</td></tr>
+      <tr><td>Standard PIV catheter in deep vein — problem?</td><td>Yes. 3.2 cm catheter sits only a few mm in a deep vein. Will be positional and fail. Use 4.5–6 cm catheter for USGPIV in deep veins.</td></tr>
+      <tr><td>Brachial artery — safe for arterial line?</td><td>No collateral — end artery. Use as absolute last resort only. Risk of forearm ischemia if thrombosis.</td></tr>
+      <tr><td>Norepinephrine extravasation — treatment?</td><td>Phentolamine 5–10 mg in 10 mL NS, injected SC around and into extravasation site. Reverses local vasoconstriction.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- end .content -->
+
+<script>
+function showPanel(id, tabEl) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+}
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  header.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
